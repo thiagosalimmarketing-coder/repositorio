@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ôh Boss Açaí — Cardápio, Nutrição, Pedir, Franquia e Contato</title>
+<meta name="theme-color" content="#0C0A11">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0A11; --bg-2:#130F1C; --fg:#FFFFFF; --fg-2:#F1ECF8; --card:#1B1526; --border:#3A2D53;
+  --cta:#FF2A7F; --cta-hover:#FF1C72; --shadow:0 18px 40px rgba(0,0,0,.35);
+  --radius:18px; --max:1200px; --navH:64px; --cardHeight:420px; --gap:14px;
+}
+*,*::before,*::after{ box-sizing:border-box }
+html,body{ height:100% } html{ scroll-behavior:smooth }
+body{
+  margin:0; color:var(--fg); font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(900px 500px at 0% 20%, rgba(255,42,127,.20), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg-2) 60%);
+  background-attachment:fixed; overflow-x:hidden; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{ color:#fff; line-height:1.2; letter-spacing:-.015em; margin:0 0 .5rem }
+h1{ font-size:clamp(32px,5vw,54px); font-weight:800 }
+h2{ font-size:clamp(22px,3.2vw,32px); font-weight:800 }
+h3{ font-size:clamp(18px,2.4vw,22px); font-weight:700 }
+p,li,small{ color:#EFE9FB } a{ color:var(--cta); text-decoration:none } a:hover{ text-decoration:underline; text-underline-offset:3px }
+img{ display:block; max-width:100%; height:auto } :focus-visible{ outline:3px solid #FF80B5; outline-offset:2px; border-radius:6px }
+section{ scroll-margin-top: calc(var(--navH) + 16px) }
+.container{ width:100%; max-width:var(--max); margin-inline:auto; padding-inline:16px }
+.rounded-2xl{ border-radius:var(--radius) } .shadow-soft{ box-shadow:var(--shadow) }
+.card{ background:linear-gradient(180deg, var(--card), #151021); border:1px solid var(--border) }
+.card.pad{ padding:16px } .card-hero{ background:linear-gradient(180deg,#20172F,#191326); border:1px solid var(--border) }
+.grid{ display:grid; gap:24px } .grid-2{ grid-template-columns:repeat(2,1fr) } .grid-auto{ display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)) }
+.stack{ display:grid; gap:16px } @media (max-width:960px){ .grid-2{ grid-template-columns:1fr } }
+.hero{ padding:clamp(72px,10vw,120px) 0 48px } .section{ padding:clamp(48px,7vw,88px) 0 } .muted{ color:#CFC6E6 }
+.tag{ display:inline-flex; align-items:center; gap:.5rem; background:#ffffff12; border:1px solid #ffffff26; color:#fff; padding:.44rem .72rem; border-radius:999px; font-weight:600 }
+.tag .ico{ inline-size:28px; block-size:28px; display:grid; place-items:center; background:#ffffff18; border:1px solid #ffffff2e; border-radius:10px }
+
+/* NAV */
+header.nav{ position:sticky; top:0; z-index:1000; background:#0C0A11E6; backdrop-filter:blur(10px); border-bottom:1px solid var(--border) }
+header.nav .container{ max-width:100%; padding-inline:24px }
+.nav .wrap{ display:flex; align-items:center; gap:12px; height:var(--navH); justify-content:space-between }
+.brand{ display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:.3px; text-decoration:none; white-space:nowrap }
+.brand .logo-fallback{ inline-size:38px; block-size:38px; display:grid; place-items:center; background:#ffffff14; border:1px solid #ffffff2a; border-radius:10px }
+.nav .menu{ margin-left:auto; list-style:none; display:flex; align-items:center; gap:10px; padding:0; margin:0; white-space:nowrap }
+.nav .menu li{ display:flex }
+.nav .menu a{ display:inline-flex; align-items:center; justify-content:center; height:40px; padding:0 .9rem; color:#fff; font-weight:600; border-radius:10px; text-decoration:none }
+.nav .menu a:hover{ background:#ffffff14 } .nav .menu .btn{ height:40px; padding:0 1rem }
+.nav .hamb{ display:none; margin-left:auto } .nav .hamb button{ width:40px; height:40px; border-radius:10px; background:#ffffff14; border:1px solid #ffffff2a; color:#fff; display:grid; place-items:center; cursor:pointer }
+.nav .hamb svg{ width:22px; height:22px }
+@media (max-width:940px){ .nav .menu{ display:none } .nav .hamb{ display:block } }
+
+/* Drawer mobile (tela cheia) */
+.nav-drawer{ position:fixed; inset:0; display:none; z-index:9999 }
+.nav-drawer.active{ display:block }
+.nav-drawer .overlay{ position:absolute; inset:0; background:#000C }
+.nav-drawer .panel{ position:absolute; inset:0; background:linear-gradient(180deg,#0E0A17,#120C1F); border-left:1px solid var(--border); padding:16px 16px 24px; display:flex; flex-direction:column; gap:12px }
+.nav-drawer .panel .head{ display:flex; align-items:center; justify-content:space-between; height:var(--navH) }
+.nav-drawer .panel .close{ width:44px; height:44px; border-radius:12px; background:#ffffff14; border:1px solid #ffffff2a; color:#fff; display:grid; place-items:center; cursor:pointer }
+.nav-drawer .links{ display:grid; gap:10px; margin-top:8px }
+.nav-drawer .links a{ display:flex; align-items:center; height:56px; padding:0 14px; color:#fff; border:1px solid #ffffff24; border-radius:14px; text-decoration:none; font-weight:800; background:#ffffff12; font-size:18px }
+.nav-drawer .links a:hover{ background:#ffffff22 }
+
+/* BOTÕES */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.8rem 1.1rem; border-radius:12px; font-weight:700; border:1px solid transparent; cursor:pointer }
+.btn-primary{ background:var(--cta); border-color:var(--cta); color:#fff } .btn-primary:hover{ background:var(--cta-hover); border-color:var(--cta-hover) }
+.btn-light{ background:#ffffff12; color:#fff; border:1px solid #ffffff3a } .btn-light:hover{ background:#ffffff24; border-color:#fff }
+.btn-sm{ padding:.55rem .9rem; font-weight:700 } .btn-block{ width:100% } .btn-row{ display:flex; gap:10px; flex-wrap:wrap }
+
+/* ESTEIRAS */
+.esteira{
+  position:relative; display:flex; gap:var(--gap); overflow-x:auto; padding:0 0 6px;
+  scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#6B5B86 transparent; align-items:stretch;
+}
+.esteira.has-arrows{ padding:0 60px 6px }
+.esteira::-webkit-scrollbar{ height:10px } .esteira::-webkit-scrollbar-thumb{ background:#6B5B86; border-radius:20px }
+
+/* CARD */
+.item{
+  min-width:320px; max-width:320px; height:var(--cardHeight); scroll-snap-align:start;
+  background:linear-gradient(180deg,var(--card),#151021); border:1px solid var(--border); border-radius:16px; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.item img{ width:100%; height:200px; object-fit:cover; background:#0e0b17 }
+.item .body{ display:flex; flex-direction:column; gap:8px; padding:12px 14px; flex:1 1 auto; min-height:0 }
+.item .body p{ margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+/* botão sempre colado no rodapé do card */
+.item .body>.btn{ margin-top:auto; align-self:stretch }
+
+/* SETAS */
+.esteira .est-ctl{
+  position:absolute; top:calc(var(--cardHeight) / 2); transform:translateY(-50%);
+  width:52px; height:52px; border-radius:999px; display:grid; place-items:center;
+  border:1px solid #FFFFFF66; background:#0C0A11CC; color:#fff; backdrop-filter:blur(6px); cursor:pointer
+}
+.esteira .est-ctl.prev{ left:8px } .esteira .est-ctl.next{ right:8px }
+
+/* FORM */
+.form{ display:grid; gap:14px } .form .row{ display:grid; gap:14px; grid-template-columns:repeat(2,1fr) } @media (max-width:720px){ .form .row{ grid-template-columns:1fr } }
+label{ color:#fff; font-weight:700; font-size:15px }
+input,select,textarea{ width:100%; border-radius:12px; border:1px solid #5E4A84; background:#110C19; color:#fff; padding:.9rem 1rem; font-size:16px; outline:0 }
+input::placeholder,textarea::placeholder{ color:#D9D1E8 } input:focus,select:focus,textarea:focus{ border-color:#B9A3FF; box-shadow:0 0 0 .2rem rgba(185,163,255,.35) }
+.check{ display:flex; align-items:center; gap:.6rem } .check input{ width:20px; height:20px; border-radius:6px }
+.alert{ display:none; padding:12px 14px; border-radius:12px; border:1px solid; margin-bottom:8px }
+.alert.ok{ display:block; background:#1b2f1b; border-color:#2f6b2f; color:#d8ffda }
+.alert.err{ display:block; background:#351924; border-color:#8c2b4a; color:#ffd8ea }
+
+/* FAQ */
+.accordion{ display:grid; gap:12px }
+.acc-item{ border:1px solid var(--border); border-radius:16px; overflow:hidden }
+.acc-h{ background:linear-gradient(180deg,var(--card),#151021); color:#fff; font-weight:700; padding:14px 16px; cursor:pointer; text-align:left }
+.acc-b{ display:none; padding:14px 16px; background:linear-gradient(180deg,#160F24,#120C1C); color:#F7F3FF }
+.acc-item.open .acc-b{ display:block }
+
+/* SPLIT */
+.split-card{ background:linear-gradient(180deg, var(--card), #151021); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px }
+.split{ display:grid; gap:24px; grid-template-columns:repeat(2,1fr) } @media (max-width:960px){ .split{ grid-template-columns:1fr } }
+
+/* MAP */
+.map iframe{ width:100%; height:240px; border:0; border-radius:16px } @media (min-width:960px){ .map iframe{ height:300px } }
+
+/* FOOTER */
+footer{ background:#0A0810; border-top:1px solid var(--border) }
+footer .cols{ display:grid; gap:24px; grid-template-columns:2fr 1fr 1fr } @media (max-width:900px){ footer .cols{ grid-template-columns:1fr } }
+.small{ color:#C9BCD9; font-size:14px }
+
+/* Mostrar/ocultar blocos */
+#menuCompleto,#nutriCompleto{ overflow:hidden; max-height:0; opacity:0; transition:max-height .5s ease, opacity .35s ease }
+#menuCompleto.open,#nutriCompleto.open{ max-height:5000px; opacity:1 }
+
+/* Travar scroll quando menu aberto */
+body.menu-open{ position:fixed; width:100%; overflow:hidden }
+
+/* Responsividade dos cards */
+@media (max-width:720px){ :root{ --cardHeight:390px } .item img{ height:180px } }
+@media (max-width:420px){ :root{ --cardHeight:370px } .item img{ height:170px } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container wrap">
+    <a class="brand" href="#inicio" aria-label="Início Ôh Boss Açaí">
+      <span class="logo-fallback">🍧</span><span>Ôh Boss Açaí</span>
+    </a>
+    <ul class="menu" aria-label="Menu principal">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#franquia">Franquia</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a class="btn btn-primary" href="#pedir">Pedir</a></li>
+    </ul>
+    <div class="hamb">
+      <button id="openDrawer" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="drawer" class="nav-drawer" aria-hidden="true" aria-modal="true">
+    <div class="overlay" data-close></div>
+    <div class="panel" role="dialog">
+      <div class="head">
+        <div class="brand"><span class="logo-fallback">🍧</span><span>Menu</span></div>
+        <button class="close" id="closeDrawer" aria-label="Fechar menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
+      </div>
+      <div class="links">
+        <a href="#inicio" data-nav>Início</a>
+        <a href="#cardapio" data-nav>Cardápio</a>
+        <a href="#franquia" data-nav>Franquia</a>
+        <a href="#contato" data-nav>Contato</a>
+        <a class="btn btn-primary" href="#pedir" data-nav>🐤 Pedir agora</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container grid grid-2">
+      <div>
+        <div class="card card-hero rounded-2xl shadow-soft pad">
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:10px">
+            <span class="tag"><span class="ico">🍓</span>Açaí cremoso</span>
+            <span class="tag"><span class="ico">🍫</span>Coberturas premium</span>
+            <span class="tag"><span class="ico">🚚</span>Delivery rápido</span>
+          </div>
+          <h1>Ôh Boss Açaí em Campinas</h1>
+          <p>Buffet para montar, copos trufados e potes de 1L (açaí e sorvetes). Conheça o cardápio ou peça agora.</p>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="btn btn-primary" href="#cardapio">Ver cardápio</a>
+            <a class="btn btn-light" href="#franquia">Quero franquia</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="rounded-2xl shadow-soft" style="aspect-ratio:3/2;background:linear-gradient(135deg,#2a1f3d,#1a122a);display:grid;place-items:center">
+          <div class="muted">Sua imagem destaque aqui</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="section">
+    <div class="container">
+      <div class="card rounded-2xl shadow-soft pad" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 class="h6" style="margin:0">Avaliações</h2>
+          <p class="muted" style="margin:.2rem 0 0">Conte sua experiência e ajude outros clientes.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-light" href="https://www.google.com/search?q=oh+boss+a%C3%A7ai" target="_blank" rel="noopener">⭐ Ver no Google</a>
+          <a class="btn btn-primary" href="https://www.google.com/search?q=oh+boss+a%C3%A7ai&oq=oh+boss+a%C3%A7ai+&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIGCAEQIxgnMgoIAhAAGAoYFhgeMgcIAxAAGO8FMgoIBBAAGIAEGKIEMgYIBRBFGDwyBggGEEUYPDIGCAcQRRg80gEIMzMxN2owajeoAgCwAgA&sourceid=chrome&ie=UTF-8#lrd=0x94c8cfbf16e44a99:0x842ad3c8f820bcd0,3,,,," target="_blank" rel="noopener">Já provou e gostou? Avalie-nos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIR -->
+  <section id="pedir" class="section">
+    <div class="container">
+      <h2 style="margin-bottom:10px">Pedir</h2>
+      <div class="grid-auto">
+        <div class="card rounded-2xl shadow-soft pad" style="display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 class="h6" style="margin:0;color:#fff">WhatsApp</h3><span>💬</span>
+          </div>
+          <p class="muted" style="margin:.5rem 0 1rem">Peça direto com a loja. Rápido e prático.</p>
+          <a class="btn btn-primary btn-block" href="https://wa.me/5519971215847?text=Quero%20fazer%20meu%20pedido" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card rounded-2xl shadow-soft pad" style="display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 class="h6" style="margin:0;color:#fff">Anota Aí</h3><span>📝</span>
+          </div>
+          <p class="muted" style="margin:.5rem 0 1rem">Cardápio digital e pedido online.</p>
+          <a class="btn btn-light btn-block" href="https://pedido.anota.ai/" target="_blank" rel="noopener">Abrir Anota Aí</a>
+        </div>
+
+        <div class="card rounded-2xl shadow-soft pad" style="display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 class="h6" style="margin:0;color:#fff">Goomer</h3><span>🍽️</span>
+          </div>
+          <p class="muted" style="margin:.5rem 0 1rem">Pedido online com acompanhamento.</p>
+          <a class="btn btn-light btn-block" href="#" aria-disabled="true">Em breve</a>
+        </div>
+
+        <div class="card rounded-2xl shadow-soft pad" style="display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <h3 class="h6" style="margin:0;color:#fff">iFood</h3><span>📦</span>
+          </div>
+          <p class="muted" style="margin:.5rem 0 1rem">Peça pelo app com entrega rastreável.</p>
+          <a class="btn btn-light btn-block" target="_blank" rel="noopener"
+             href="https://www.ifood.com.br/delivery/campinas-sp/oh-boss-acai--sorvetes-vila-marieta/cff71195-9957-4d5b-9e1d-b4aa8b32fd20">Abrir iFood</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio" class="section">
+    <div class="container">
+      <h2>Cardápio</h2>
+
+      <h3 class="h6" style="margin:.6rem 0">Os mais pedidos</h3>
+      <div class="esteira" id="e-mais">
+        <article class="item"><img src="" alt="Combo Crocante"><div class="body"><h4 class="h6">Combo Crocante</h4><p class="muted">Açaí + Banana + Granola + Condensado</p><a class="btn btn-primary btn-sm btn-block" href="https://wa.me/5519971215847?text=Combo%20Crocante" target="_blank" rel="noopener">Pedir</a></div></article>
+        <article class="item"><img src="" alt="Vitamina com Whey"><div class="body"><h4 class="h6">Vitamina com Whey</h4><p class="muted">Açaí + Whey + Banana + Morango</p><a class="btn btn-primary btn-sm btn-block" href="https://wa.me/5519971215847?text=Vitamina%20de%20A%C3%A7a%C3%AD%20500ml%20com%20Whey" target="_blank" rel="noopener">Pedir</a></div></article>
+        <article class="item"><img src="" alt="Creme Ninho + Morango"><div class="body"><h4 class="h6">Creme Ninho + Morango</h4><p class="muted">Açaí 500 ml + Creme Ninho</p><a class="btn btn-primary btn-sm btn-block" href="https://wa.me/5519971215847?text=Creme%20Ninho%20%2B%20Morango" target="_blank" rel="noopener">Pedir</a></div></article>
+        <article class="item"><img src="" alt="Combo Creme Avelã"><div class="body"><h4 class="h6">Combo Creme Avelã</h4><p class="muted">Leite cond + leite em pó + banana</p><a class="btn btn-primary btn-sm btn-block" href="https://wa.me/5519971215847?text=Combo%20Creme%20Avel%C3%A3" target="_blank" rel="noopener">Pedir</a></div></article>
+        <article class="item"><img src="" alt="Combo Kids"><div class="body"><h4 class="h6">Combo Kids</h4><p class="muted">Açaí 300 ml + Confete</p><a class="btn btn-primary btn-sm btn-block" href="https://wa.me/5519971215847?text=Combo%20Kids" target="_blank" rel="noopener">Pedir</a></div></article>
+      </div>
+
+      <div style="margin:12px 0 0">
+        <button id="toggleMenuBtn" class="btn btn-light" type="button" aria-expanded="false" aria-controls="menuCompleto">Ver cardápio completo</button>
+      </div>
+
+      <div id="menuCompleto" hidden>
+        <!-- Copo -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Açaí no Copo</h3>
+        <div class="esteira" id="e-copo">
+          <article class="item"><img src="" alt="Açaí 700 ml"><div class="body"><h4 class="h6">Açaí 700 ml</h4><p class="muted">Com 3 acompanhamentos.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Açaí 700 ml">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Açaí 500 ml"><div class="body"><h4 class="h6">Açaí 500 ml</h4><p class="muted">Equilíbrio perfeito.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Açaí 500 ml">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Açaí 400 ml"><div class="body"><h4 class="h6">Açaí 400 ml</h4><p class="muted">Ideal para uma pausa.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Açaí 400 ml">Tabela nutricional</a></div></article>
+        </div>
+
+        <!-- Gourmet -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Açaí Gourmet</h3>
+        <div class="esteira" id="e-gourmet">
+          <article class="item"><img src="" alt="Gourmet 1"><div class="body"><h4 class="h6">Gourmet 1</h4><p class="muted">Açaí + Banana + Morango + Leites + Chantyninho</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Gourmet 1">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Gourmet 2"><div class="body"><h4 class="h6">Gourmet 2</h4><p class="muted">Açaí + Morango + Chantyninho Creme</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Gourmet 2">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Gourmet 3"><div class="body"><h4 class="h6">Gourmet 3</h4><p class="muted">Açaí 700 ml + Sorvete Ninho Trufado + Nutella</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Gourmet 3">Tabela nutricional</a></div></article>
+        </div>
+
+        <!-- Trufados -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Copos Trufados</h3>
+        <div class="esteira" id="e-trufado">
+          <article class="item"><img src="" alt="Kinder Trufado"><div class="body"><h4 class="h6">Kinder Trufado</h4><p class="muted">500 ml com creme Ninho, chantilly, Kinder e avelã.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Kinder Trufado">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Pistache Trufado"><div class="body"><h4 class="h6">Pistache Trufado</h4><p class="muted">500 ml com creme pistache, amendoim e waffer.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Pistache Trufado">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Ferrero Trufado"><div class="body"><h4 class="h6">Ferrero Trufado</h4><p class="muted">500 ml com creme avelã, bombom Ferrero.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Ferrero Trufado">Tabela nutricional</a></div></article>
+        </div>
+
+        <!-- Milk -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Milkshake</h3>
+        <div class="esteira" id="e-milk">
+          <article class="item"><img src="" alt="Milkshake Morango"><div class="body"><h4 class="h6">Milkshake Morango</h4><p class="muted">Com pedaços frescos da fruta.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Milkshake Morango">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Milkshake Chocolate"><div class="body"><h4 class="h6">Milkshake Chocolate</h4><p class="muted">Blend de chocolates cremoso.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Milkshake Chocolate">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Milkshake Pistache"><div class="body"><h4 class="h6">Milkshake Pistache</h4><p class="muted">Com creme pistache.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Milkshake Pistache">Tabela nutricional</a></div></article>
+        </div>
+
+        <!-- Sobremesa -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Sobremesas tradicionais</h3>
+        <div class="esteira" id="e-sobremesa">
+          <article class="item"><img src="" alt="Petite Gateau"><div class="body"><h4 class="h6">Petite Gateau</h4><p class="muted">Bolo quente com sorvete.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Petite Gateau">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Brownie"><div class="body"><h4 class="h6">Brownie</h4><p class="muted">Brownie com sorvete Ninho trufado.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Brownie">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Banana Split"><div class="body"><h4 class="h6">Banana Split</h4><p class="muted">Clássica e generosa.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Banana Split">Tabela nutricional</a></div></article>
+        </div>
+
+        <!-- Potes -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Potes 1L (Açaí e Sorvetes)</h3>
+        <div class="esteira" id="e-potes">
+          <article class="item"><img src="" alt="Pote 1L — Açaí tradicional"><div class="body"><h4 class="h6">Pote 1L — Açaí</h4><p class="muted">Açaí cremoso puro 1 litro.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Pote 1L Açaí">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Pote 1L — Creme Ninho"><div class="body"><h4 class="h6">Pote 1L — Ninho</h4><p class="muted">Sorvete de Ninho trufado.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Pote 1L Ninho">Tabela nutricional</a></div></article>
+          <article class="item"><img src="" alt="Pote 1L — Chocolate"><div class="body"><h4 class="h6">Pote 1L — Chocolate</h4><p class="muted">Sorvete de chocolate cremoso.</p><a class="btn btn-primary btn-sm btn-block jump-nutri" data-product="Pote 1L Chocolate">Tabela nutricional</a></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA NUTRICIONAL -->
+  <section id="nutricional" class="section">
+    <div class="container">
+      <h2>Tabela nutricional</h2>
+      <p class="muted" style="margin-top:-4px">Valores aproximados por porção. Para alergênicos, consulte a loja.</p>
+
+      <h3 class="h6" style="margin:14px 0 .6rem">Referências dos mais pedidos</h3>
+      <div class="esteira" id="n-mais">
+        <article class="item"><img src="" alt="Combo Crocante"><div class="body"><h4 class="h6">Combo Crocante</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>400 g</td><td>620</td><td>92 g</td><td>14 g</td><td>20 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar ao cardápio</a></div></article>
+        <article class="item"><img src="" alt="Vitamina com Whey"><div class="body"><h4 class="h6">Vitamina com Whey</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>480</td><td>62 g</td><td>24 g</td><td>12 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar ao cardápio</a></div></article>
+        <article class="item"><img src="" alt="Creme Ninho + Morango"><div class="body"><h4 class="h6">Creme Ninho + Morango</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>560</td><td>72 g</td><td>12 g</td><td>22 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar ao cardápio</a></div></article>
+      </div>
+
+      <div style="margin:12px 0 0">
+        <button id="toggleNutriBtn" class="btn btn-light" type="button" aria-expanded="false" aria-controls="nutriCompleto">Ver todas as tabelas</button>
+      </div>
+
+      <div id="nutriCompleto" hidden>
+        <!-- Copo -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Açaí no Copo</h3>
+        <div class="esteira" id="n-copo">
+          <article class="item"><img src="" alt="Açaí 700 ml"><div class="body"><h4 class="h6">Açaí 700 ml</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>700 ml</td><td>780</td><td>120 g</td><td>10 g</td><td>18 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Açaí 500 ml"><div class="body"><h4 class="h6">Açaí 500 ml</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>560</td><td>88 g</td><td>8 g</td><td>12 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Açaí 400 ml"><div class="body"><h4 class="h6">Açaí 400 ml</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>400 ml</td><td>460</td><td>70 g</td><td>6 g</td><td>10 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+        </div>
+
+        <!-- Gourmet -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Açaí Gourmet</h3>
+        <div class="esteira" id="n-gourmet">
+          <article class="item"><img src="" alt="Gourmet 1"><div class="body"><h4 class="h6">Gourmet 1</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>550 g</td><td>720</td><td>98 g</td><td>14 g</td><td>24 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Gourmet 2"><div class="body"><h4 class="h6">Gourmet 2</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>550 g</td><td>690</td><td>90 g</td><td>12 g</td><td>23 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Gourmet 3"><div class="body"><h4 class="h6">Gourmet 3</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>700 g</td><td>880</td><td>110 g</td><td>16 g</td><td>30 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+        </div>
+
+        <!-- Trufados -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Copos Trufados</h3>
+        <div class="esteira" id="n-trufado">
+          <article class="item"><img src="" alt="Kinder Trufado"><div class="body"><h4 class="h6">Kinder Trufado</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>740</td><td>85 g</td><td>12 g</td><td>34 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Pistache Trufado"><div class="body"><h4 class="h6">Pistache Trufado</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>710</td><td>80 g</td><td>14 g</td><td>32 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Ferrero Trufado"><div class="body"><h4 class="h6">Ferrero Trufado</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>760</td><td>86 g</td><td>11 g</td><td>36 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+        </div>
+
+        <!-- Milk -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Milkshake</h3>
+        <div class="esteira" id="n-milk">
+          <article class="item"><img src="" alt="Milkshake Morango"><div class="body"><h4 class="h6">Milkshake Morango</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>520</td><td>66 g</td><td>10 g</td><td>18 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Milkshake Chocolate"><div class="body"><h4 class="h6">Milkshake Chocolate</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>540</td><td>64 g</td><td>11 g</td><td>20 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Milkshake Pistache"><div class="body"><h4 class="h6">Milkshake Pistache</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>500 ml</td><td>560</td><td>66 g</td><td>12 g</td><td>21 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+        </div>
+
+        <!-- Potes -->
+        <h3 class="h6" style="margin:18px 0 .6rem">Potes 1L</h3>
+        <div class="esteira" id="n-potes">
+          <article class="item"><img src="" alt="Pote 1L Açaí"><div class="body"><h4 class="h6">Pote 1L Açaí</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>200 g</td><td>220</td><td>35 g</td><td>3 g</td><td>5 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Pote 1L Ninho"><div class="body"><h4 class="h6">Pote 1L Ninho</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>200 g</td><td>310</td><td>36 g</td><td>6 g</td><td>14 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+          <article class="item"><img src="" alt="Pote 1L Chocolate"><div class="body"><h4 class="h6">Pote 1L Chocolate</h4><div class="nutri"><table><thead><tr><th>Porção</th><th>kcal</th><th>Carb.</th><th>Prot.</th><th>Gord.</th></tr></thead><tbody><tr><td>200 g</td><td>300</td><td>33 g</td><td>6 g</td><td>13 g</td></tr></tbody></table></div><a class="btn btn-light btn-sm btn-block" href="#cardapio">Voltar</a></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRANQUIA -->
+  <section id="franquia" class="section">
+    <div class="container">
+      <h2>Deseja ser um franqueado?</h2>
+      <p class="muted">Marca enxuta, operação simples e ticket alto. Preencha e nossa equipe retorna.</p>
+
+      <div class="grid-2">
+        <div class="stack">
+          <ul class="muted" style="margin:0; padding-left:20px">
+            <li>Treinamento e playbook de operação</li>
+            <li>Cardápio com margem saudável</li>
+            <li>Suporte de marketing e performance</li>
+          </ul>
+          <div class="grid-auto">
+            <div class="rounded-2xl shadow-soft" style="background:#120c1c; aspect-ratio:16/9; display:grid; place-items:center; border:1px solid var(--border)">Imagem 1</div>
+            <div class="rounded-2xl shadow-soft" style="background:#120c1c; aspect-ratio:16/9; display:grid; place-items:center; border:1px solid var(--border)">Imagem 2</div>
+            <div class="rounded-2xl shadow-soft map" style="overflow:hidden">
+              <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo franquia" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rounded-2xl shadow-soft pad">
+          <form class="form" id="franquiaForm">
+            <div class="row">
+              <div><label>Nome completo*</label><input required placeholder="Seu nome"></div>
+              <div><label>WhatsApp*</label><input required placeholder="(19) 9 9999-9999"></div>
+            </div>
+            <div class="row">
+              <div><label>E-mail*</label><input required type="email" placeholder="voce@exemplo.com"></div>
+              <div><label>Cidade*</label><input required placeholder="Sua cidade"></div>
+            </div>
+            <div class="row">
+              <div><label>Experiência no setor*</label><select required><option value="">Selecione</option><option>Iniciante</option><option>Alguma</option><option>Avançada</option></select></div>
+              <div><label>Perfil do investidor*</label><select required><option value="">Selecione</option><option>Operador</option><option>Gestor</option><option>Investidor</option></select></div>
+            </div>
+            <div class="row">
+              <div><label>Capital disponível*</label><select required><option value="">Selecione</option><option>&lt; R$ 100 mil</option><option>R$ 100–250 mil</option><option>&gt; R$ 250 mil</option></select></div>
+              <div><label>Possui ponto comercial?</label><select><option>Não</option><option>Sim</option></select></div>
+            </div>
+            <div class="row">
+              <div><label>Melhor horário*</label><select required><option>Manhã</option><option>Tarde</option><option>Noite</option></select></div>
+              <div><label>Como nos conheceu?</label><input placeholder="Indicação, Instagram…"></div>
+            </div>
+            <div><label>Mensagem</label><textarea rows="4" placeholder="Conte um pouco sobre seu plano, prazos e cidade."></textarea></div>
+            <label class="check"><input type="checkbox" required> Concordo em ser contatado(a) sobre franquias. LGPD</label>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Quero ser franqueado</button>
+              <a class="btn btn-light" target="_blank" rel="noopener" href="https://wa.me/5519971215847?text=Tenho%20interesse%20na%20franquia%20Oh%20Boss%20A%C3%A7a%C3%AD">Falar no WhatsApp</a>
+            </div>
+            <div id="franqMsg" class="alert ok" style="display:none">Recebido! Em breve retornaremos.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="section">
+    <div class="container">
+      <h2>Contato</h2>
+
+      <div class="split" style="margin-top:10px">
+        <div class="split-card">
+          <h3 class="h6">Onde estamos</h3>
+          <p class="muted" style="margin-top:-6px">Vila Marieta, Campinas — ao lado da Skyfit. Estacionamento fácil.</p>
+          <div class="map"><iframe loading="lazy" allowfullscreen
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.803321343444!2d-47.104!3d-22.846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sSkyfit%20-%20Vila%20Marieta!5e0!3m2!1spt-BR!2sBR!4v1700000000000"></iframe></div>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="btn btn-primary" href="https://wa.me/5519971215847" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-light" href="tel:+5519971215847">Ligar</a>
+          </div>
+        </div>
+        <div class="split-card">
+          <h3 class="h6">Horários</h3>
+          <ul class="muted" style="margin:6px 0 0; padding-left:18px">
+            <li>Seg–Qui: <b>12:00–22:00</b></li>
+            <li>Sex–Sáb: <b>12:00–23:00</b></li>
+            <li>Dom: <b>14:00–22:00</b></li>
+          </ul>
+          <small class="muted">* Confirme horários em feriados.</small>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:24px">
+        <div class="split-card">
+          <h3 class="h6">Fale com a gente</h3>
+          <p class="muted" style="margin-top:-6px">Dúvidas, sugestões ou parceria? Preencha o formulário e respondemos rapidinho.</p>
+          <form class="form" id="contatoForm">
+            <div class="row">
+              <div><label>Nome*</label><input required placeholder="Seu nome"></div>
+              <div><label>WhatsApp*</label><input required placeholder="(19) 9 9999-9999"></div>
+            </div>
+            <div><label>E-mail (opcional)</label><input type="email" placeholder="voce@exemplo.com"></div>
+            <div><label>Assunto*</label><select required><option value="">Selecione</option><option>Pedido</option><option>Buffet</option><option>Parceria</option><option>Outros</option></select></div>
+            <div><label>Mensagem*</label><textarea required rows="5" placeholder="Como podemos ajudar?"></textarea></div>
+            <label class="check"><input type="checkbox" required> Concordo em ser contatado(a) pela Ôh Boss Açaí. <b>LGPD</b></label>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+              <a class="btn btn-light" href="https://wa.me/5519971215847?text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            </div>
+            <div id="contatoMsg" class="alert ok" style="display:none">Recebido! Em breve retornaremos.</div>
+          </form>
+        </div>
+        <div class="split-card">
+          <h3 class="h6">Atendimento</h3>
+          <p class="muted" style="margin-top:-6px">Preferiu falar agora? Nosso WhatsApp atende no horário da loja.</p>
+          <p><b>WhatsApp:</b> <a href="https://wa.me/5519971215847" target="_blank" rel="noopener">+55 19 97121-5847</a></p>
+          <p><b>Instagram:</b> <a href="https://instagram.com/ohbossacai" target="_blank" rel="noopener">@ohbossacai</a></p>
+          <p><b>E-mail:</b> <a href="mailto:contato@ohbossacai.com">contato@ohbossacai.com</a></p>
+          <p><b>Facebook:</b> <a href="https://www.facebook.com/p/Oh-Boss-A%C3%A7a%C3%AD-61573972765820/" target="_blank" rel="noopener">Ôh Boss Açaí</a></p>
+
+          <h3 class="h6" style="margin-top:20px">FAQ</h3>
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-h">Quais são os horários de funcionamento?</button><div class="acc-b">Seg–Qui 12–22h, Sex–Sáb 12–23h e Dom 14–22h (confirme em feriados).</div></div>
+            <div class="acc-item"><button class="acc-h">Tem buffet para montar?</button><div class="acc-b">Sim! Monte seu açaí no balcão com frutas e toppings.</div></div>
+            <div class="acc-item"><button class="acc-h">Fazem entrega?</button><div class="acc-b">Sim, WhatsApp e iFood atendem a região de Vila Marieta.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container section" style="padding-top:36px">
+    <div class="cols">
+      <div>
+        <div class="brand"><span class="logo-fallback">🍧</span><span>Ôh Boss Açaí</span></div>
+        <p class="small" style="margin-top:10px">Açaí do jeito certo. Cremoso, caprichado e sem enrolação.</p>
+      </div>
+      <div>
+        <h4 class="h6">Atalhos</h4>
+        <ul class="small" style="list-style:none;padding:0;margin:8px 0 0">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#franquia">Franquia</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="h6">Contato</h4>
+        <ul class="small" style="list-style:none;padding:0;margin:8px 0 0">
+          <li><a href="https://wa.me/5519971215847" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:contato@ohbossacai.com">E-mail</a></li>
+          <li><a href="https://instagram.com/ohbossacai" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/p/Oh-Boss-A%C3%A7a%C3%AD-61573972765820/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="margin-top:22px">© 2025 Ôh Boss Açaí — Campinas/SP</p>
+  </div>
+</footer>
+
+<script>
+/* ====== NAV MOBILE ====== */
+const body = document.body;
+const drawer = document.getElementById('drawer');
+const openBtn = document.getElementById('openDrawer');
+const closeBtn = document.getElementById('closeDrawer');
+let scrollPos = 0;
+function openMenu(){
+  scrollPos = window.scrollY || document.documentElement.scrollTop;
+  body.classList.add('menu-open'); body.style.top = `-${scrollPos}px`;
+  drawer.classList.add('active'); drawer.setAttribute('aria-hidden','false'); openBtn.setAttribute('aria-expanded','true');
+}
+function closeMenu(){
+  drawer.classList.remove('active'); drawer.setAttribute('aria-hidden','true'); openBtn.setAttribute('aria-expanded','false');
+  body.classList.remove('menu-open'); body.style.top = ''; window.scrollTo(0, scrollPos);
+}
+openBtn?.addEventListener('click', openMenu);
+closeBtn?.addEventListener('click', closeMenu);
+drawer?.addEventListener('click', (e)=>{ if(e.target.matches('[data-close]')) closeMenu(); });
+drawer?.querySelectorAll('[data-nav]').forEach(a=> a.addEventListener('click', closeMenu));
+window.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && drawer.classList.contains('active')) closeMenu(); });
+
+/* ====== ESTEIRAS: setas inteligentes + alinhamento ====== */
+const GAP = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 14;
+
+function cardsCapacity(el){
+  const item = el.querySelector('.item');
+  if(!item) return {cap:0, step:0};
+  const style = getComputedStyle(item);
+  const width = item.getBoundingClientRect().width;
+  const step = Math.round(width + GAP);
+  const cap = Math.max(1, Math.floor((el.clientWidth - (el.classList.contains('has-arrows')?120:0)) / step));
+  return {cap, step};
+}
+
+function ensureArrows(el){
+  // cria setas se ainda não existem
+  let prev = el.querySelector('.est-ctl.prev');
+  let next = el.querySelector('.est-ctl.next');
+  if(!prev || !next){
+    prev = document.createElement('button');
+    next = document.createElement('button');
+    prev.className='est-ctl prev'; prev.setAttribute('aria-label','Anterior'); prev.innerHTML='&#8249;';
+    next.className='est-ctl next'; next.setAttribute('aria-label','Próximo'); next.innerHTML='&#8250;';
+    el.append(prev,next);
+    prev.addEventListener('click', ()=> scrollByCards(el, -1));
+    next.addEventListener('click', ()=> scrollByCards(el, 1));
+  }
+  return {prev,next};
+}
+
+function toggleArrows(el){
+  const items = el.querySelectorAll('.item').length;
+  if(items === 0) return;
+  const {cap} = cardsCapacity(el);
+  if(items > cap){
+    el.classList.add('has-arrows');
+    const {prev,next} = ensureArrows(el);
+    prev.style.display = next.style.display = '';
+  }else{
+    el.classList.remove('has-arrows');
+    const prev = el.querySelector('.est-ctl.prev');
+    const next = el.querySelector('.est-ctl.next');
+    if(prev) prev.style.display = 'none';
+    if(next) next.style.display = 'none';
+  }
+}
+
+function scrollByCards(el, dir=1){
+  const {step} = cardsCapacity(el);
+  el.scrollBy({ left: dir * step * 2, behavior:'smooth' }); // 2 cards por clique
+}
+
+function initEsteira(el){
+  toggleArrows(el);
+  // reavaliar quando o usuário terminar de redimensionar
+  let ro;
+  if('ResizeObserver' in window){
+    ro = new ResizeObserver(()=> toggleArrows(el));
+    ro.observe(el);
+  }else{
+    window.addEventListener('resize', ()=> toggleArrows(el));
+  }
+}
+
+function initAllEsteiras(ctx=document){ ctx.querySelectorAll('.esteira').forEach(initEsteira); }
+
+/* ====== Toggle cardápio/nutri ====== */
+function setupToggles(){
+  const menuBtn = document.getElementById('toggleMenuBtn');
+  const menuBox = document.getElementById('menuCompleto');
+  if(menuBtn && menuBox){
+    menuBtn.addEventListener('click', ()=>{
+      const open = menuBox.classList.toggle('open');
+      menuBox.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? 'Ocultar cardápio completo' : 'Ver cardápio completo';
+      if(open){ initAllEsteiras(menuBox); }
+    });
+  }
+  const nutriBtn = document.getElementById('toggleNutriBtn');
+  const nutriBox = document.getElementById('nutriCompleto');
+  if(nutriBtn && nutriBox){
+    nutriBtn.addEventListener('click', ()=>{
+      const open = nutriBox.classList.toggle('open');
+      nutriBox.hidden = !open;
+      nutriBtn.setAttribute('aria-expanded', open);
+      nutriBtn.textContent = open ? 'Ocultar tabelas' : 'Ver todas as tabelas';
+      if(open){ initAllEsteiras(nutriBox); }
+    });
+  }
+}
+
+/* ====== Link Cardápio → Nutricional ====== */
+const normalize = (s='') => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+
+function setupJumpNutri(){
+  document.querySelectorAll('.jump-nutri').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const targetName = normalize(btn.dataset.product || '');
+      const openNutriBtn = document.getElementById('toggleNutriBtn');
+      const nutriBox = document.getElementById('nutriCompleto');
+      // garante que a seção completa esteja aberta para ter todos os itens
+      if(nutriBox && nutriBox.hidden){ openNutriBtn.click(); }
+
+      // dá tempo do layout abrir
+      setTimeout(()=>{
+        const titles = document.querySelectorAll('#nutricional .item .h6');
+        let found = null;
+        titles.forEach(h=>{ if (normalize(h.textContent).includes(targetName)) found = h; });
+        document.getElementById('nutricional').scrollIntoView({behavior:'smooth'});
+        if(found){
+          const card = found.closest('.item');
+          card.style.boxShadow='0 0 0 3px #FF80B5';
+          setTimeout(()=> card.style.boxShadow='', 1800);
+        }
+      }, 150);
+    });
+  });
+}
+
+/* ====== FAQ ====== */
+function setupFAQ(){ document.querySelectorAll('.acc-h').forEach(btn=> btn.addEventListener('click', ()=> btn.parentElement.classList.toggle('open')) ); }
+
+/* ====== Forms (feedback) ====== */
+function setupForms(){
+  document.getElementById('contatoForm')?.addEventListener('submit', e=>{ e.preventDefault(); document.getElementById('contatoMsg').style.display='block'; });
+  document.getElementById('franquiaForm')?.addEventListener('submit', e=>{ e.preventDefault(); document.getElementById('franqMsg').style.display='block'; });
+}
+
+/* ====== Init ====== */
+document.addEventListener('DOMContentLoaded', ()=>{
+  initAllEsteiras(document);   // setas de tudo que estiver visível
+  setupToggles();              // botões Ver/Ocultar
+  setupJumpNutri();            // pular para nutri
+  setupFAQ();
+  setupForms();
+});
+</script>
+</body>
+</html>
